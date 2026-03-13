@@ -1,0 +1,327 @@
+.main-content {
+  margin-left: 240px; // default when sidebar expanded
+  transition: margin-left 0.3s ease;
+
+  @media screen and (max-width: 768px) {
+    margin-left: 60px;
+  }
+}
+
+.sidebar-collapsed {
+  margin-left: 60px !important;
+
+  .header-block{
+    width: calc(100% - 60px);
+
+    // @media screen and (max-width: 767px) {
+    //   width: 100%;
+    // }
+  }
+}
+
+.sidebar {
+  background-color: var(--sidebar-bg);
+  width: 240px;
+  position: fixed;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  transition: width 0.3s ease, transform 0.3s ease;
+  padding: 34px 10px;
+  border-right: 1px solid #E5E4E2;
+  @media screen and (max-width: 768px) {
+    width: 60px;
+    padding: 18px 7px;
+  }
+
+  .sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  height: 100%;
+
+  @media screen and (max-width: 768px) {
+    gap: 18px;
+  }
+
+    .sidebar-logo{
+      padding-bottom: 30px;
+      border-bottom: 1px solid #181D2714;
+      width: 100%;
+      justify-content: center;
+      height: 64.33px;
+
+      @media screen and (max-width: 768px) {
+        padding-bottom: 18px;
+      }
+
+      img.logo-half{
+        display: none;
+
+        @media screen and (max-width: 768px) {
+          display: block;
+        }
+      }
+    }
+
+    ul.sidebar-items {
+      list-style: none;
+      padding: 0;
+      width: 100%;
+      gap: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      height: 100%;
+
+      li {
+        padding: 0px 12px;
+
+        cursor: pointer;
+        border-radius: 12px;
+      
+        .full-link {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          text-decoration: none;
+          gap: 12px;
+          font-weight: 600;
+          line-height: 100%;
+          color: var(--text-secondary);
+          height: 50px;
+      
+          span.icon {
+            height: 18px;
+            width: 18px;
+            display: flex;
+      
+            svg {
+              width: inherit;
+              height: inherit;
+              color: inherit;
+            }
+          }
+        }
+      
+        &:hover,
+        &.active {   // ✅ Persist highlight when route matches
+          background-color: #FFE4B5 !important;
+      
+          .full-link {
+            color: var(--text-primary) !important;
+      
+            span {
+              svg {
+                color: var(--text-primary) !important;
+              }
+            }
+          }
+        }
+      }
+
+      // li.dropdown{
+      //   ul{
+      //     @media screen and (max-width: 819px) {
+      //       bottom: 2%;
+          
+      //     }
+      //   }
+      // }
+    }
+  }
+  &.collapsed {
+    width: 60px;
+    padding: 34px 7px;
+
+    @media screen and (max-width: 768px) {
+      padding: 20px 7px;
+    }
+
+    .sidebar-logo{
+      img.logo-full{
+        display: none;
+      }
+    }
+    .sidebar-logo{
+      img.logo-half{
+        display: block;
+      }
+    }
+  }
+}
+
+
+.sidebar-logo img {
+  width: 100px;
+  transition: opacity 0.3s ease;
+}
+.sidebar-logo {
+  img.logo-full {
+    @media screen and (max-width: 768px) {
+      display: none;
+    }
+  }
+}
+
+.hamburger-icon-sidebar {
+  display: none;
+  cursor: pointer;
+  margin: 16px 0;
+}
+
+.full-link.desktop-view {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--blacklight);
+  gap: 12px;
+}
+
+.full-link.desktop-view.hide-text span + * {
+  display: none; // hide the text when collapsed
+}
+
+
+
+ul.sidebar-items li:hover {
+  background-color: var(--sidebarfocus);
+  border-radius: 8px;
+}
+
+.tooltip-container-sidebar {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text-sidebar {
+  visibility: hidden;
+  background-color: #f8fdfb;
+  color: #0e0d0d;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #020202;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+  position: absolute;
+  bottom: 130%;
+  left: 100%;
+  transform: translateX(-10%) translateY(5px);
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.tooltip-container-sidebar:hover .tooltip-text-sidebar {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-10%) translateY(0);
+}
+
+/* Mobile overlay backdrop (shown only on small screens via media query) */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 150;
+}
+
+// @media (max-width: 767px) {
+//   .hamburger-icon-sidebar {
+//     display: block;
+//     position: absolute;
+//     right: 12px;
+//     top: 20px;
+//   }
+
+//   /* Sidebar becomes off-canvas on small screens */
+//   .sidebar {
+//     width: 240px; /* fixed width on mobile */
+//     transform: translateX(-100%);
+//   }
+
+//   .sidebar.expanded {
+//     transform: translateX(0);
+//   }
+
+//   .sidebar.collapsed {
+//     transform: translateX(-100%);
+//   }
+
+//   /* Main content should take full width on mobile */
+//   .main-content {
+//     margin-left: 0;
+//   }
+
+//   .sidebar-collapsed {
+//     margin-left: 0;
+//   }
+
+//   /* Show backdrop only on mobile when sidebar is open */
+//   .sidebar-backdrop.show {
+//     display: block;
+//   }
+// }
+
+.sidebar-item.dropdown{
+  position: relative !important;
+
+  .dropdown-menu {
+    border-radius: 12px;
+
+    li{
+      padding: 0 !important;
+    }
+  }
+  .dropdown-toggle::after {
+    right: 0.5rem;
+  }
+
+.dropdown-item {
+  padding: 10px 20px;
+  cursor: pointer;
+  color: #333333;
+  text-decoration: none;
+}
+
+.dropdown-item.active {
+  background-color: #FFE4B5 !important;
+  color: var(--text-primary) !important;
+}
+
+.dropdown-item.active:hover {
+  background-color: #FFE4B5 !important;
+  color: var(--text-primary) !important;
+}
+
+/* When sidebar is collapsed, make dropdown position fixed and visible */
+.collapsed-dropdown {
+  left: 60px !important;
+  // bottom: 2% !important;
+}
+}
+
+
+
+.link-text {
+  transition: opacity 0.3s ease;
+
+  @media screen and (max-width: 768px) {
+    display: none;
+  }
+}
+
+.sidebar.collapsed .link-text {
+  display: none; // hide text when collapsed
+}

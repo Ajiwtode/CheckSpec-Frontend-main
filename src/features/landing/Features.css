@@ -1,0 +1,130 @@
+/* Fade animation */
+.fade-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-section.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image hover zoom */
+.feature-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 310px;
+  z-index: 1;
+}
+
+.feature-image {
+  transition: transform 0.7s ease;
+  width: 100%;
+  height: inherit;
+  object-fit: cover;
+}
+
+.feature-image-wrapper:hover .feature-image {
+  transform: scale(1.1);
+}
+
+/* Overlay for images */
+.feature-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.15),
+    transparent
+  );
+  opacity: 0.6;
+  transition: opacity 0.5s ease;
+}
+
+.feature-image-wrapper:hover .feature-overlay {
+  opacity: 0.8;
+}
+
+/* // new css  */
+.feature-tag {
+  background: #f75b1211;
+}
+
+.feature-tag .tag-text {
+  color: #f75c12;
+}
+
+.feature-linkText {
+  color: #f75c12;
+}
+.defferentiator-icon {
+  color: #1aa3a3 !important;
+}
+.defferentiator-tag {
+  background-color: #e6f7f6;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1aa3a3;
+  letter-spacing: 0.5px;
+}
+.feature-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  color: #fff;
+}
+.feature-tag-on-image {
+  position: absolute;
+  bottom: -14px;
+  right: -10px;
+  z-index: 9999;
+  width: fit-content;
+      height: 60px;
+}
+/* Image wrapper */
+.feature-image-wrapper {
+  transition: transform 0.5s ease;
+}
+
+/* Image */
+.feature-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Hover zoom effect */
+.feature-image-wrapper:hover .feature-image {
+  transform: scale(1.05);
+}
+
+/* Gradient overlay */
+.feature-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13, 110, 253, 0.2),
+    transparent
+  );
+}
+
+
+
+/* Icon box */
+.feature-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(13, 110, 253, 0.1);
+}
+
+/* Icon */
+.feature-icon {
+  width: 20px;
+  height: 20px;
+  color: #0d6efd;
+}

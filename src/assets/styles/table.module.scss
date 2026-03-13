@@ -1,0 +1,41 @@
+.customtTable{
+    border: 1px solid #E5E4E2;
+    border-radius: 12px;
+
+    :global(.table) {
+        thead{
+            tr{
+                th{
+                    padding: 14px 0px 14px 20px !important;
+                    background-color: var(--sidebar-bg);
+                    font-weight: 500;
+                    font-style: Medium;
+                    font-size: 14px;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+
+                    &:last-child{
+                        padding: 14px 20px !important;
+                    }
+                }
+            }
+        }
+
+        tbody{
+            tr{
+                td{
+                    padding: 14px 0px 14px 20px !important;
+                    font-family: Albert Sans;
+                    font-weight: 400;
+                    font-size: 14px;
+                    line-height: 20px;
+
+                    &:last-child{
+                        padding: 14px 20px !important;
+                    }
+                }
+            }
+        }
+    }
+}

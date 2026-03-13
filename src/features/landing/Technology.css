@@ -1,0 +1,27 @@
+.technology-tag {
+    background: #f75b1211 ;
+  }
+  
+  .technology-tag .tag-text {
+    color: #F75C12;
+  }
+
+
+  .technology-heading {
+  max-width: clamp(90%, 70%, 50%);
+}
+
+
+  .techCard{
+    border-radius: 30px !important;
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+  .techCardIcon{
+    width: 60px; 
+    height: 60px;
+  }
+  .techCardIconcolor{
+    color: #f75c12 !important; 
+    
+  }

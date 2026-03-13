@@ -1,0 +1,82 @@
+/* Scroll animation states */
+.pre-animate {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  
+  .animate-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.8s ease;
+  }
+  
+  /* Card hover styling */
+  .benefit-card {
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+  
+  .benefit-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--bs-primary);
+    box-shadow: 0 10px 40px rgba(0, 123, 255, 0.15);
+  }
+  
+  /* Icon container */
+  .benefit-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 20px;
+    background: #F3F5F7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.4s ease;
+  }
+  
+  .benefit-card:hover .benefit-icon-wrapper {
+    background: #FEF0E7;
+    transform: scale(1.1) rotate(6deg);
+  }
+  
+  /* Icon color */
+  .benefit-icon {
+    color: var( --primary-orange);
+    transition: 0.3s ease;
+  }
+  
+  .benefit-card:hover .benefit-icon {
+    color: var( --primary-orange);
+  }
+  
+  /* Text hover transition */
+  .benefit-title {
+    transition: color 0.3s ease;
+  }
+  
+  
+  .benefit-card:hover .benefit-title {
+    color: var( --primary-orange);
+  }
+  
+  .benefit-description {
+    transition: color 0.3s ease;
+  }
+  
+  .benefit-card:hover .benefit-description {
+    color: #333;
+  }
+  
+  .benefit-card {
+  padding: 2rem;                 
+  border-radius: 1rem;           
+  border: 1px solid #E1E7EF; 
+
+  transition: all 300ms ease;   
+}
+
+.benefit-card:hover {
+  border-color: #f5ac8a;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+              0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}

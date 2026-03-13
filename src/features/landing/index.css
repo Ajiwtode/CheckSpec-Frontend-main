@@ -1,0 +1,92 @@
+/* ----------------------------------------
+   Bootstrap-Compatible Design Tokens
+   From your Tailwind Theme
+----------------------------------------- */
+
+:root {
+    /* Backgrounds */
+    --bs-body-bg: hsl(0, 0%, 100%);
+    --bs-body-color: hsl(222, 47%, 11%);
+  
+    /* Brand (from CheckSpec logo) */
+    --brand-start: #EB3F1C; /* logo gradient start */
+    --brand-end:   #FB660E; /* logo gradient end */
+  
+    /* Primary Color (use logo start) */
+    --bs-primary: var(--brand-start);
+    --bs-primary-rgb: 235, 63, 28;
+  
+    /* Secondary */
+    --bs-secondary: hsl(210, 40%, 96%);
+    --bs-secondary-rgb: 227, 244, 253;
+  
+    /* Muted */
+    --muted: hsl(210, 40%, 96%);
+    --muted-foreground: hsl(215, 16%, 47%);
+  
+    /* Border / Input */
+    --bs-border-color: hsl(214, 32%, 91%);
+  
+    /* Custom Theme Tokens (Bootstrap-safe) */
+    --gradient-hero: linear-gradient(135deg, var(--brand-start), var(--brand-end));
+    --gradient-overlay: linear-gradient(to right, hsl(222 47% 11% / 0.85), hsl(222 47% 11% / 0.4));
+    --shadow-glow: 0 10px 40px color-mix(in oklab, var(--brand-start) 30%, transparent);
+    --shadow-card: 0 4px 20px hsl(222 47% 11% / 0.08);
+  
+    /* Primary button gradient (matches logo) */
+    --bs-btn-primary-bg: linear-gradient(270deg, var(--brand-start) 0%, var(--brand-end) 61.36%);
+    --bs-btn-primary-border-color: transparent;
+    --bs-btn-primary-hover-bg: linear-gradient(270deg, #d8381a 0%, #e85c0d 61.36%);
+  }
+  
+  body {
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    letter-spacing: 0.1px;
+  }
+  
+  /* Typography hierarchy */
+  h1, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+    letter-spacing: -0.3px;
+  }
+  h2, h3, h4, h5, h6 {
+    letter-spacing: -0.2px;
+  }
+  
+  /* Section spacing consistency */
+  section { scroll-margin-top: 80px; }
+  .navbar + section { padding-top: 5rem; }
+  
+  /* ----------------------------------------
+     Primary Gradient Button
+  ----------------------------------------- */
+  
+  .btn-primary {
+    background: var(--bs-btn-primary-bg) !important;
+    border: none !important;
+    color: white !important;
+    transition: 0.3s ease;
+  }
+  
+  .btn-primary:hover {
+    background: var(--bs-btn-primary-hover-bg) !important;
+    opacity: 0.95;
+    transform: translateY(-2px);
+  }
+  
+  /* Card Shadow (matching your Tailwind shadow style) */
+  .card {
+    box-shadow: var(--shadow-card);
+    border-radius: 0.75rem; /* matches your --radius */
+  }
+  
+  .card:hover {
+    box-shadow: var(--shadow-glow);
+    transition: 0.3s ease;
+  }
+  
+  /* Muted text */
+  .text-muted {
+    color: var(--muted-foreground) !important;
+  }
+  

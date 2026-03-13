@@ -1,0 +1,84 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+  --bs-body-font-family: "Albert Sans", sans-serif;
+
+  font-family: "Albert Sans", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  --input-bg: #ffffff;
+  --text-primary: #181D27;
+  --placeholder: rgba(24, 29, 39, 0.5);
+  --text-secondary: rgba(86, 92, 102, 1);
+  --sidebar-bg:  #F7F5F2;
+  --border: rgba(24, 29, 39, 0.12);
+  --table-border: #E5E4E2;
+
+  --success: #A2B81C;
+  --alert: #E92915;
+  --warning: #FAA700;
+  --grey:#B5B5B5;
+
+  --primary-orange: #F75C12;
+  --button-primary: linear-gradient(270deg, #EB3F1C 0%, #FB650E 61.36%);
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "Albert Sans", sans-serif;
+  color: var(--text-primary);
+}
+
+h1, h2, h3, h4, h5, h6{
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+p{
+  margin-bottom: 0;
+}
+
+p, a, button, input, span{
+  font-size: 16px;
+  font-weight: 400;
+
+  @media screen and (max-width: 768px) {
+    font-size: 14px !important;
+  }
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* Optional: dark mode media query */
+/* @media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+} */
